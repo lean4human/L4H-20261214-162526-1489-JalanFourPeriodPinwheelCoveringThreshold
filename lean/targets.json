@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce",
-      "source": {
-        "revision": "16879658d15b992566794cdab0c8ac4e98758ec6",
-        "path": "README.md",
-        "sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
-        "authors": [
-          "Aarav Jalan"
-        ],
-        "locator": "Page eight, Section Eight, Conjecture Eight dot One and the sentence naming the four-period case. See page one for the definition of the threshold and page two for the scheduling model.",
-        "prior_credit": "Jalan proved the lower bound in Theorem Four dot Two using an obstruction due to Kawamura and Soejima. Trureturing subsequently formalized the matching upper bound and sharpness for at most four distinct periods, including the scheduling guarantee at equality."
-      },
       "reading": {
         "en": {
           "statement": "Let $V$ be the set of real numbers $c$ such that every pinwheel covering instance with at most four distinct periods and density at least $c$ admits a schedule. Does the sharp density threshold, defined as $\\inf V$, equal $\\frac{139}{120}$?",
@@ -35,7 +23,43 @@
           "title": "Jalan 的风车覆盖猜想在至多四种周期时的情形",
           "value": "该结论确定了 Jalan 猜想中首个开放情形的精确密度阈值，允许每种周期的代理人人数任意。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "周期像大小等于四和密度等于候选界均包含在内。单个周期为一的标签可独自填满时槽。空标签类型的密度为零，在正界处自动排除。单标签周期二已排除一切非正界，故允许空类型也保持同一个有效界集合。",
+        "correspondence": {
+          "conclusion": "冻结目标断言有效实数界集合的下确界等于 139/120。固定上游定理还证明 139/120 属于该集合，并且每个有效界都大于等于它。",
+          "correspondence": "从列表取标签 Fin m，从任意有 m 个标签的有限类型取到 Fin m 的双射。沿双射搬运周期函数及逐槽分配，周期像、逐标签密度和同标签时槽间隔均保持。论文的正整数时槽与 Target 中满足 1 ≤ t 的整数一一对应。上游的全整数调度限制到这些时槽即可给出上界，反例只用正整数时槽。https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L303-L361",
+          "definitions": "有限标签类型 α 对应列表下标。period 把每个标签映到自然数周期，正性由独立前提给出。周期像的基数统计不同取值，有限和逐标签计入倒数。正整数时槽上的函数表示逐槽分配，标签相同的两槽受最小间隔约束。",
+          "hypotheses": "对每个候选实数界，量化所有有限标签类型及周期函数。周期须逐项为正，不同取值至多四种，实例实数密度至少等于候选界。满足这些条件的每个实例分别需要一个调度。",
+          "reviewer": "site-review-j_UKl46y0_jeihkpbxbDuYLyxhCjJudODGh9oKhzFBY",
+          "scope": "逐字引文来自冻结英文 README 的题面和定义区，Lean 片段来自同一修订的冻结 Target。原文、登记双语内容和固定 Trureturing 实施件按各自坐标核对。实施件采用静态审阅，题目范围限于猜想 8.1 的四周期情形。",
+          "source_statement": "Aarav Jalan 的 arXiv:2612.00099v1 第 8 页第 8 节猜想 8.1 之后明确写道“The first open case is δ₄ = 139/120.” 第 1 页把 δₖ 定义为保证所有至多 k 种周期的实例可调度的实数界的下确界，第 2 页第 2 节定义实例和调度。取 k = 4 即冻结题目。https://arxiv.org/pdf/2612.00099v1#page=8 https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=2"
+        },
+        "dependencies": "Target 使用 Mathlib 的有限类型、有限集像、有限和、整数子类型与实数条件完备序。Solution.lean 固定 Trureturing 提交 7e94c1b764497fbb3e81c46e24a443c21e95362b，展开上游的实数密度与正时槽调度定义，并用 IsLeast.csInf_eq 从最小值导出下确界。",
+        "domains": "候选界和密度在实数中取值。标签集合有限且大小可任意，周期为任意正整数，允许同一周期出现任意有限多次。调度的时槽是所有正整数。",
+        "evidence": {
+          "audit_sha256": "1c88753f04e5c4bdd9f5ce6499eb03a50a8b8fa2ba21c06bd1fc2fd65dc52c70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5111e16db0f27e6cbabed8d97874fb91a63b8cee9386f6c158c18861791560a4"
+        },
+        "nonvacuity": "取四个标签，周期分别为 1、8、40、120。密度恰为 139/120，逐槽选择周期为一的标签即可调度。下界反例族的四个不同周期为 2、3、5、8z+1，其中最后一种有 z 个标签，z 可取任意正整数。",
+        "preparer": "site-publication-16879658d15b992566794cdab0c8ac4e98758ec6",
+        "reviewer": "site-review-j_UKl46y0_jeihkpbxbDuYLyxhCjJudODGh9oKhzFBY",
+        "source_sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
+        "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce"
+      },
+      "source": {
+        "authors": [
+          "Aarav Jalan"
+        ],
+        "locator": "Page eight, Section Eight, Conjecture Eight dot One and the sentence naming the four-period case. See page one for the definition of the threshold and page two for the scheduling model.",
+        "path": "README.md",
+        "prior_credit": "Jalan proved the lower bound in Theorem Four dot Two using an obstruction due to Kawamura and Soejima. Trureturing subsequently formalized the matching upper bound and sharpness for at most four distinct periods, including the scheduling guarantee at equality.",
+        "revision": "16879658d15b992566794cdab0c8ac4e98758ec6",
+        "sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076"
+      },
+      "state": "ready",
+      "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce"
     }
   }
 }
