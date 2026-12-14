@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162526-1489-JalanFourPeriodPinwheelCoveringThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce",
+      "source": {
+        "revision": "16879658d15b992566794cdab0c8ac4e98758ec6",
+        "path": "README.md",
+        "sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
+        "authors": [
+          "Aarav Jalan"
+        ],
+        "locator": "Page eight, Section Eight, Conjecture Eight dot One and the sentence naming the four-period case. See page one for the definition of the threshold and page two for the scheduling model.",
+        "prior_credit": "Jalan proved the lower bound in Theorem Four dot Two using an obstruction due to Kawamura and Soejima. Trureturing subsequently formalized the matching upper bound and sharpness for at most four distinct periods, including the scheduling guarantee at equality."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $V$ be the set of real numbers $c$ such that every pinwheel covering instance with at most four distinct periods and density at least $c$ admits a schedule. Does the sharp density threshold, defined as $\\inf V$, equal $\\frac{139}{120}$?",
+          "title": "Jalan’s pinwheel covering conjecture for four distinct periods",
+          "value": "This determines the sharp density guarantee for the first open case of Jalan’s conjecture, with arbitrary multiplicities for up to four distinct periods."
+        },
+        "zh": {
+          "statement": "设 $V$ 是所有保证下述结论成立的实数界 $c$ 的集合。每个至多有四种不同周期且密度至少为 $c$ 的风车覆盖实例都存在调度。Jalan 猜想的精确密度阈值 $\\inf V$ 是否等于 $\\frac{139}{120}$？",
+          "title": "Jalan 的风车覆盖猜想在至多四种周期时的情形",
+          "value": "该结论确定了 Jalan 猜想中首个开放情形的精确密度阈值，允许每种周期的代理人人数任意。"
+        }
+      }
+    }
+  }
 }
