@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "候选界遍历全部实数。周期二的单标签实例因无法填满相邻两槽，其密度 1/2 已排除所有 c ≤ 1/2。",
+      "clause": "real-universal-cutoffs",
+      "conclusion": "若 c 有效且 c ≤ c′，则 D ≥ c′ 推出 D ≥ c，故 c′ 也有效。冻结集合具有原文定义所要求的单调性。",
+      "definitions": "集合构造式中的全称蕴含就是有效界的定义。对两个不同实例可以选择不同的调度函数。",
+      "dependencies": "用实数集合构造、全称量词和蕴含。固定上游定理的集合谓词在展开两项定义后与冻结式一致。",
+      "hypotheses": "某个不满足正性、周期数或密度条件的周期函数不会对该候选界产生调度义务。",
+      "nonvacuity": "固定上游定理在 139/120 给出所有合格实例的调度，故有效界集合有元素。",
+      "quantifiers": "集合先绑定任意实数 cutoff。对固定 cutoff 全称量化有限类型、有限性实例及其周期函数，再要求每个满足条件的实例有一个调度。",
+      "scope_and_credit": "README 第 5 行第一句对应 Target 第 6 行，并由后续条款展开集合谓词。定义来自 Jalan 第 1 页。https://arxiv.org/pdf/2612.00099v1#page=1 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L316-L320",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "周期一符合正性。空类型的正性前提真且密度为零，即使按原文只取非空列表，周期二的单标签实例也已经排除空实例可能影响的所有截止值。",
+      "clause": "finite-labelled-positive-periods",
+      "conclusion": "周期函数可把不同标签映到同一个值。沿标签双射搬运调度时，标签相等关系、各标签的周期与有限和同时保持。",
+      "definitions": "列表的下标 Fin m 给出标签，从任意有限类型到 Fin m 的双射可将类型索引的周期函数枚举为列表。",
+      "dependencies": "用 Fintype、自然数正性和有限类型到 Fin m 的等价。固定上游下界族用 Fin 3 ⊕ Fin z 保留重复周期标签。",
+      "hypotheses": "周期在自然数中取值并且每个周期严格大于零。标签独立于其周期值。",
+      "nonvacuity": "取两个不同标签，各自周期为二。它们形成合法的重复周期实例，而且交替分配即可满足间隔。",
+      "quantifiers": "任意有限标签类型 α 和周期函数 period 均在量化范围内。正性前提遍历每个标签 i。",
+      "scope_and_credit": "README 第 13 行前两句与 Target 第 6 至 7 行对应。Jalan 第 2 页第 2 节用列表下标分配代理人，并定义同周期团队。https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodLowerBound.lean#L24-L26",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四种不同周期满足此条，五种不同周期超出题域。少于四种周期在固定上游上界的三周期分支处理。",
+      "clause": "at-most-four-periods",
+      "conclusion": "覆盖定理适用于所有零至四种周期的有限标签类型，只要同时满足其余前提。",
+      "definitions": "Finset.univ.image period 把相同周期值合并。其基数等于不同周期值的数量。",
+      "dependencies": "用 Finset.univ、Finset.image 和 Finset.card。上游使用 four_period_values 确定反例的周期像。",
+      "hypotheses": "这个约束直接作用于周期取值。标签总数仍可任意大，重复值在密度和调度中各按标签处理。",
+      "nonvacuity": "对 z ≥ 1，2、3、5、8z+1 两两不同，最后一种可有任意 z 个标签，因此四种的上界可以取到。",
+      "quantifiers": "对每个 period 函数取其在所有标签上的像，要求该有限集的基数至多为四。",
+      "scope_and_credit": "README 第 5 行的短语对应 Target 第 8 行。至多的范围取自 Jalan 第 1 页阈值定义，四取自第 8 页点明的子问。https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=8 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L224-L231 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodLowerBound.lean#L126-L139",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空和为零。周期为一的每个标签贡献一。重复周期的每次出现都参与求和。",
+      "clause": "density-by-label",
+      "conclusion": "对标签作双射只重排项，故该表达式等于列表的密度公式。固定实施件将有理数密度逐项嵌入实数，保持该和。",
+      "definitions": "自然数周期先嵌入实数，再计算 1 除以该周期。团队 x 个标签共用周期 a 时贡献 x/a。",
+      "dependencies": "用有限和及自然数到实数的嵌入。固定证明用 Rat.cast_sum 换算有理密度。",
+      "hypotheses": "逐标签的周期正性保证各分母为正，即使两个标签的周期相同，它们也各贡献一项。",
+      "nonvacuity": "两个周期为二的标签贡献 1/2 + 1/2 = 1，展示按标签取和与周期像基数这两个操作的含义。",
+      "quantifiers": "总和遍历每个有限标签 i，为其周期累加一个实数倒数。",
+      "scope_and_credit": "README 第 13 行的密度定义对应 Target 第 9 行括号中的有限和，逐代理人累加及团队密度见 Jalan 第 1 至 2 页。https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L311-L325",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 D 小于候选界时这个前提不成立。当 D 恰等于候选界时可以直接用反身性满足该前提。",
+      "clause": "inclusive-density-bound",
+      "conclusion": "密度等于候选界的实例也要有调度。固定上游上界在 139/120 使用同一个非严格比较。",
+      "definitions": "cutoff ≤ density 等价于 density ≥ cutoff，比较发生在实数中。",
+      "dependencies": "用实数的序以及有理数到实数的保序嵌入。固定上游将端点处的实数比较转回有理数比较。",
+      "hypotheses": "与周期正性和周期数前提一起，闭不等式规定每个界需要覆盖哪些实例。",
+      "nonvacuity": "周期 1、8、40、120 的四标签实例密度恰为 139/120，给出密度等号处的具体实例。",
+      "quantifiers": "对每一候选实数界和每个满足周期条件的实例，当且仅当密度满足该比较时，此条触发存在调度的要求。",
+      "scope_and_credit": "README 第 5 行中的下界措辞对应 Target 第 9 行整行。闭边界来自 Jalan 第 1 页，端点有效性见上游定理。https://arxiv.org/pdf/2612.00099v1#page=1 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L324-L332",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "时槽一属于定义域，零和负时槽在定义域之外。任意正时槽都必须有分配，定义不要求周期性。",
+      "clause": "positive-slot-assignment",
+      "conclusion": "该存在量词与原文的可调度性相同。上游的全整数调度限制到正时槽便可沿用相同的间隔性质。",
+      "definitions": "满足 1 ≤ t 的整数构成原文的时槽集合。总函数在每个时槽给出唯一的标签。",
+      "dependencies": "用整数子类型和函数全定义性。上游 PositiveSlot 与 SchedulableOnPositiveSlots 给出同形接口。",
+      "hypotheses": "见证函数依赖于实例。每个时槽必须分配，标签允许不出现。论文第 2 节允许把同一时槽的多重覆盖减到一名代理人。",
+      "nonvacuity": "只要存在周期为一的标签，常值分配就是正时槽总函数，并且任意严格递增的时槽差至少为一。",
+      "quantifiers": "对每个合格实例存在一个 assign，其定义域包含每个正整数时槽，值域为该实例的标签。",
+      "scope_and_credit": "README 第 13 行的单槽分配句与 Target 第 10 行对应。定义来自 Jalan 第 2 页。https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L303-L309 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L327-L332",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于周期的间距被允许。周期为一时每对严格递增的同标签时槽都满足间隔。",
+      "clause": "same-agent-spacing",
+      "conclusion": "若同一标签的两次分配相差小于其周期，它们同处一个该周期长度的连续时槽窗口。反过来，窗口中的两时槽相距至多为周期减一，因此两种间隔描述等价。",
+      "definitions": "标签相等由 assign s = assign t 表示。等式允许用 s 处标签周期表示同一个 aᵢ，整数差正好对应原文间隔。",
+      "dependencies": "用整数上的严格序、自然数周期到整数的嵌入以及整数减法。固定下界反例用完全相同的条件，只在正时槽之间取差。",
+      "hypotheses": "严格次序排除了同一时槽。不同标签可以紧邻，哪怕二者的周期值相同。",
+      "nonvacuity": "两个周期为二的标签交替分配时，相邻的同标签间距恰为二，标签之间仍可在相邻时槽切换。",
+      "quantifiers": "在同一个 assign 中，全称量化所有正时槽 s、t。若 s < t 且两槽标签相等，就要求该标签周期不超过 t − s。",
+      "scope_and_credit": "README 第 13 行末句对应 Target 第 11 至 12 行。规则出自 Jalan 第 2 页，上游在正时槽和反例两处使用它。https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L303-L309 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodLowerBound.lean#L83-L118",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "反例密度严格小于 139/120，因此与临界值处的调度保证相容。冻结断言是下确界等式，等号处有效性由固定实施件另外给出。",
+      "clause": "sharp-infimum",
+      "conclusion": "周期 2 的单标签无法覆盖任意两个连续时槽。在长为 2w 的区间中，若周期为 w+1 的标签出现至少两次，相邻两次之间至少留出 w 个时槽。若它只出现一次，则至少一侧有 w 个时槽。若它未出现，则全区间都留给其他标签。取 w = 2、4 逐次加入周期 3、5 的标签，得到三个短标签无法独自覆盖任意八连槽。先在首个八连槽选一个长标签出现位置 d，再在其后连续 z 个八连槽各选一个长标签的位置。所得 z+1 个位置都在从 d 到 d+8z 的范围内，按长周期 8z+1 必须使用不同标签，而长标签只有 z 个。故 c 无效，结合端点有效性得 IsLeast，再由 IsLeast.csInf_eq 得冻结等式。",
+      "definitions": "sInf 对应 inf V，右侧为实数中的精确有理值。代入原猜想公式得 1/2 + 1/3 + 1/5 + 1/8。",
+      "dependencies": "用原文下界族、上游 four_period_threshold、four_period_density_from_below 和 four_period_no_positive_assignment。Solution.lean 使用 Mathlib 的 IsLeast.csInf_eq。",
+      "hypotheses": "上游保证 139/120 有效。任取 c < 139/120，取足够大的 z ≥ 1，使 D(z) = 1/2 + 1/3 + 1/5 + z/(8z+1) 大于 c。该族密度的正差为 1/(8(8z+1))，随 z 趋于零。",
+      "nonvacuity": "有效界集合含 139/120 且以它为下界，故是非空且下有界的实数集合。该端点处确有满足密度和周期数条件的实例。",
+      "quantifiers": "结论比较一个实数下确界与一个常数。下确界取遍全部有效实数界形成的集合。",
+      "scope_and_credit": "README 第 5 行末句对应 Target 第 6 行的 sInf 和第 13 行的等式。Jalan 提出四周期等式并给出下界。Kawamura 与 Soejima 提供窗口障碍。Trureturing 给出固定 Lean 的端点保证及最小性。https://arxiv.org/pdf/2612.00099v1#page=4 https://arxiv.org/pdf/2612.00099v1#page=8 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodLowerBound.lean#L83-L174 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L316-L361",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5111e16db0f27e6cbabed8d97874fb91a63b8cee9386f6c158c18861791560a4",
+  "repository": "lean4human/L4H-20261214-162526-1489-JalanFourPeriodPinwheelCoveringThreshold",
+  "reviewer_operation": "site-review-j_UKl46y0_jeihkpbxbDuYLyxhCjJudODGh9oKhzFBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标为修订 1、源提交 16879658d15b992566794cdab0c8ac4e98758ec6 和 Target SHA-256 93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce。管理回执与审查坐标一致，永久题号和已发布修订由登记详情确认。冻结 README 第 1、5、9、13 行的标题、陈述、出处及定义与业务原稿和登记英文内容逐字一致。登记双语正文和业务原稿一致，登记另带双语学科元数据。冻结 Target 与业务 Target、业务请求和登记详情解码的 Lean 文本逐字节一致，含末尾换行。\n\n原始 PDF 的 SHA-256 与 identity.json 相符，从本地 PDF 重新抽取的排版文本与随附文本一致。第 1、2、4、8 页的 PDF 页码与印刷页码一致。第 1 页定义 δₖ，明确量化至多 k 种周期及密度至少为候选值的所有覆盖实例。第 2 页第 2 节规定有限正整数列表和正整数时槽上的单标签分配，并给出同标签的最小间隔。第 8 页第 8 节猜想 8.1 对每个 k ≥ 2 给出公式，代入 k = 4 得 1/2 + 1/3 + 1/5 + 1/8 = 139/120，紧接的句子明确点出这个值为首个开放情形。冻结题面抽取的是这个专门化，题名的四周期由陈述中的至多四种消除歧义。https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=2 https://arxiv.org/pdf/2612.00099v1#page=8\n\n论文首页署名 Aarav Jalan，登记作者和 original-conjecture 引用与之相符。第 4 页将短周期窗口障碍归于 Kawamura 与 Soejima（参考文献第八项），Jalan 在定理 4.2 把它与引理 4.1 结合推出一般下界。第 8 页的作者声明记录 Claude 对探索、证明、代码及稿件的辅助，论文署名及成果责任仍归 Jalan。登记的 prior-solution 归于 Trureturing 的固定实施件。原文说明此前已确定二周期和三周期的阈值，四周期上界及临界点调度保证由固定实施件给出。固定档案保留对更广文献完整性和优先权的核查边界。https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=4 https://arxiv.org/pdf/2612.00099v1#page=8 https://arxiv.org/pdf/2612.00099v1#page=9 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/Problems/jalan-2026-pinwheel-covering-conjecture-8-1-four-periods.md\n\n固定档案及上下界两个 Lean 快照均匹配 identity.json 中的 SHA-256，档案的 Git blob 也匹配。上游首先用有理密度证明全整数时槽的上界。至多三种周期时借用三周期阈值，恰四种时按递增周期分组，分别处理饱和、较大的第二或第三周期、以及有限范围内的前缀和特殊构形。有限前缀检查配合仿射端点推广，覆盖无上界的第四周期。最后的定理把密度比较搬到实数并将该调度限制到正时槽，给出临界值有效性。对于任何更小实数界，上游选取夹在其与临界值之间的有理数，再用下界族的密度极限选出正整数 z，得到四种周期的反例，推出最小性。固定 Solution.lean 展开 realDensity、SchedulableOnPositiveSlots 与冻结定义，把 IsLeast.csInf_eq 用于该定理。上游证明及接口按所给文本进行静态核对。https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L43-L59 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L170-L301 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L303-L361 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodLowerBound.lean#L83-L174\n\n格式交叉核对了指定的 Ateş 证据和 Diviánszky 已接受样例。source-reviews-submitted-2141/divianszky-detection-upper-bound-tightness 中的审核回执为 HTTP 200，读回状态为 submitted。披露回执的 accepted 请求摘要与该样例去掉 agentDisclosure 后的规范 JSON SHA-256 一致。本文件沿用同一证据封装，审核正文按冻结 JSON schema 使用带对应关系的 review_scope、双语纯文字 reading、逐字条款和 supported 及 matches 审计字段。",
+  "source_digest": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
+  "target_id": "proposition"
+}

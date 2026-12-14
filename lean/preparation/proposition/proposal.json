@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be the set of real numbers $c$ such that every pinwheel covering instance with at most four distinct periods and density at least $c$ admits a schedule.",
+      "id": "real-universal-cutoffs",
+      "lean_fragment": "  sInf {cutoff : ℝ | ∀ {α : Type} [Fintype α] (period : α → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An instance is a finite list $(a_1,\\ldots,a_m)$ of positive integer periods, one per labelled agent. Repeated periods are allowed.",
+      "id": "finite-labelled-positive-periods",
+      "lean_fragment": "∀ {α : Type} [Fintype α] (period : α → ℕ),\n    (∀ i, 0 < period i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most four distinct periods",
+      "id": "at-most-four-periods",
+      "lean_fragment": "    (Finset.univ.image period).card ≤ 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its density is $D=\\sum_{i=1}^m 1/a_i$.",
+      "id": "density-by-label",
+      "lean_fragment": "(∑ i, 1 / (period i : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "density at least $c$",
+      "id": "inclusive-density-bound",
+      "lean_fragment": "    cutoff ≤ (∑ i, 1 / (period i : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A schedule assigns exactly one agent to each slot in $\\{1,2,3,\\ldots\\}$.",
+      "id": "positive-slot-assignment",
+      "lean_fragment": "    ∃ assign : {t : ℤ // 1 ≤ t} → α,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever slots $s<t$ are assigned to the same agent $i$, they must satisfy $t-s\\ge a_i$.",
+      "id": "same-agent-spacing",
+      "lean_fragment": "      ∀ ⦃s t : {u : ℤ // 1 ≤ u}⦄, (s : ℤ) < (t : ℤ) →\n        assign s = assign t → (period (assign s) : ℤ) ≤ (t : ℤ) - (s : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the sharp density threshold, defined as $\\inf V$, equal $\\frac{139}{120}$?",
+      "id": "sharp-infimum",
+      "lean_fragment": "    = (139 / 120 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16879658d15b992566794cdab0c8ac4e98758ec6",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition states the four-period case as the infimum of real cutoffs that guarantee a schedule. It allows arbitrary finite multiplicities for up to four distinct positive integer periods and uses the original scheduling rule on positive slots.",
+      "credit": "Aarav Jalan proposed the conjecture and proved the lower bound using an obstruction due to A. Kawamura and M. Soejima. Trureturing formalized the matching upper guarantee and proved that its endpoint is the least valid cutoff.",
+      "motivation": "The density of a covering instance measures how often its agents can work in total. Conflicts between periods can still leave slots uncovered. Jalan determined the sharp guarantee for three distinct periods and identified four as the first open case of his conjecture.",
+      "statement": "Let $V$ be the set of real numbers $c$ such that every pinwheel covering instance with at most four distinct periods and density at least $c$ admits a schedule. Does the sharp density threshold, defined as $\\inf V$, equal $\\frac{139}{120}$?",
+      "title": "Jalan’s pinwheel covering conjecture for four distinct periods"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题把四周期情形表述为所有保证存在调度的实数界的下确界。命题允许至多四种不同的正整数周期，各周期可有任意有限个代理人，并采用原文对正整数时槽的调度规则。",
+      "credit": "Aarav Jalan 提出猜想，并用 Kawamura 与 Soejima 的不可调度障碍证明下界。Trureturing 形式化了匹配的调度保证，并证明临界值是最小的有效界。",
+      "motivation": "风车覆盖实例的密度衡量各代理人合计能以多高的频率工作。不同周期之间的冲突仍可能使某些时槽无法覆盖。Jalan 确定了至多三种周期时的精确阈值，并指出四周期是猜想的首个开放情形。",
+      "statement": "设 $V$ 是所有保证下述结论成立的实数界 $c$ 的集合。每个至多有四种不同周期且密度至少为 $c$ 的风车覆盖实例都存在调度。Jalan 猜想的精确密度阈值 $\\inf V$ 是否等于 $\\frac{139}{120}$？",
+      "title": "Jalan 的风车覆盖猜想在至多四种周期时的情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-162526-1489-JalanFourPeriodPinwheelCoveringThreshold",
+  "review_scope": {
+    "boundary_cases": "周期像大小等于四和密度等于候选界均包含在内。单个周期为一的标签可独自填满时槽。空标签类型的密度为零，在正界处自动排除。单标签周期二已排除一切非正界，故允许空类型也保持同一个有效界集合。",
+    "correspondence": {
+      "conclusion": "冻结目标断言有效实数界集合的下确界等于 139/120。固定上游定理还证明 139/120 属于该集合，并且每个有效界都大于等于它。",
+      "correspondence": "从列表取标签 Fin m，从任意有 m 个标签的有限类型取到 Fin m 的双射。沿双射搬运周期函数及逐槽分配，周期像、逐标签密度和同标签时槽间隔均保持。论文的正整数时槽与 Target 中满足 1 ≤ t 的整数一一对应。上游的全整数调度限制到这些时槽即可给出上界，反例只用正整数时槽。https://arxiv.org/pdf/2612.00099v1#page=2 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean#L303-L361",
+      "definitions": "有限标签类型 α 对应列表下标。period 把每个标签映到自然数周期，正性由独立前提给出。周期像的基数统计不同取值，有限和逐标签计入倒数。正整数时槽上的函数表示逐槽分配，标签相同的两槽受最小间隔约束。",
+      "hypotheses": "对每个候选实数界，量化所有有限标签类型及周期函数。周期须逐项为正，不同取值至多四种，实例实数密度至少等于候选界。满足这些条件的每个实例分别需要一个调度。",
+      "reviewer": "site-review-j_UKl46y0_jeihkpbxbDuYLyxhCjJudODGh9oKhzFBY",
+      "scope": "逐字引文来自冻结英文 README 的题面和定义区，Lean 片段来自同一修订的冻结 Target。原文、登记双语内容和固定 Trureturing 实施件按各自坐标核对。实施件采用静态审阅，题目范围限于猜想 8.1 的四周期情形。",
+      "source_statement": "Aarav Jalan 的 arXiv:2612.00099v1 第 8 页第 8 节猜想 8.1 之后明确写道“The first open case is δ₄ = 139/120.” 第 1 页把 δₖ 定义为保证所有至多 k 种周期的实例可调度的实数界的下确界，第 2 页第 2 节定义实例和调度。取 k = 4 即冻结题目。https://arxiv.org/pdf/2612.00099v1#page=8 https://arxiv.org/pdf/2612.00099v1#page=1 https://arxiv.org/pdf/2612.00099v1#page=2"
+    },
+    "dependencies": "Target 使用 Mathlib 的有限类型、有限集像、有限和、整数子类型与实数条件完备序。Solution.lean 固定 Trureturing 提交 7e94c1b764497fbb3e81c46e24a443c21e95362b，展开上游的实数密度与正时槽调度定义，并用 IsLeast.csInf_eq 从最小值导出下确界。",
+    "domains": "候选界和密度在实数中取值。标签集合有限且大小可任意，周期为任意正整数，允许同一周期出现任意有限多次。调度的时槽是所有正整数。",
+    "nonvacuity": "取四个标签，周期分别为 1、8、40、120。密度恰为 139/120，逐槽选择周期为一的标签即可调度。下界反例族的四个不同周期为 2、3、5、8z+1，其中最后一种有 z 个标签，z 可取任意正整数。",
+    "preparer": "site-publication-16879658d15b992566794cdab0c8ac4e98758ec6",
+    "reviewer": "site-review-j_UKl46y0_jeihkpbxbDuYLyxhCjJudODGh9oKhzFBY",
+    "source_sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
+    "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aarav Jalan"
+    ],
+    "locator": "Page eight, Section Eight, Conjecture Eight dot One and the sentence naming the four-period case. See page one for the definition of the threshold and page two for the scheduling model.",
+    "path": "README.md",
+    "prior_credit": "Jalan proved the lower bound in Theorem Four dot Two using an obstruction due to Kawamura and Soejima. Trureturing subsequently formalized the matching upper bound and sharpness for at most four distinct periods, including the scheduling guarantee at equality.",
+    "revision": "16879658d15b992566794cdab0c8ac4e98758ec6",
+    "sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076"
+  },
+  "source_digest": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076",
+  "sources": {
+    "README.md": {
+      "sha256": "dcb03d17838e70c38baae173c62913bad8e3f09e32d159867767a930e7b35076"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  sInf {cutoff : ℝ | ∀ {α : Type} [Fintype α] (period : α → ℕ),\n    (∀ i, 0 < period i) →\n    (Finset.univ.image period).card ≤ 4 →\n    cutoff ≤ (∑ i, 1 / (period i : ℝ)) →\n    ∃ assign : {t : ℤ // 1 ≤ t} → α,\n      ∀ ⦃s t : {u : ℤ // 1 ≤ u}⦄, (s : ℤ) < (t : ℤ) →\n        assign s = assign t → (period (assign s) : ℤ) ≤ (t : ℤ) - (s : ℤ)}\n    = (139 / 120 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "93a765e6bce9fd7db689099c98f45880b63d6bdd45dc2dffab4e7b3dda01d7ce"
+  },
+  "target_id": "proposition"
+}
